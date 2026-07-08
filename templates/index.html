@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens - Fake Review Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TruthLens</h1>
+            <p class="subtitle">Smart Fake Review Detection System</p>
+        </header>
+
+        <div class="card">
+            <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="rating">Star Rating</label>
+                    <select name="rating" id="rating">
+                        <option value="">-- Select Rating --</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="text">Review Text (Optional if uploading image)</label>
+                    <textarea name="text" id="text" rows="6" placeholder="Paste the review text here..."></textarea>
+                </div>
+                
+                <div class="demo-container">
+                    <button type="button" class="btn-demo demo-genuine" onclick="fillDemo(1)">Fake Review Demo</button>
+                    <button type="button" class="btn-demo demo-fake" onclick="fillDemo(0)">Genuine Review Demo</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Or Upload Screenshot (JPG/PNG)</label>
+                    <input type="file" name="image" id="image" accept=".jpg,.jpeg,.png">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Analyze Review</button>
+            </form>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="{{ url_for('admin') }}" class="admin-link">Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillDemo(type) {
+            const textArea = document.getElementById('text');
+            const ratingSelect = document.getElementById('rating');
+            
+            if (type === 1) { // Fake
+                textArea.value = "THIS IS THE BEST PRODUCT EVER WOW AMAZING BUY THIS NOW IMMEDIATELY!! 100% PERFECT GUARANTEE FREE EASY MONEY STUFF BEST BEST!!";
+                ratingSelect.value = "5";
+            } else { // Genuine
+                textArea.value = "I bought this a week ago. The build quality is decent but it took a bit longer than expected to ship. Overall, it works as intended and I am satisfied with the purchase.";
+                ratingSelect.value = "4";
+            }
+        }
+    </script>
+</body>
+</html>

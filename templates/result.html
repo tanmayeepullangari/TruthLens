@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens - Analysis Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TruthLens Analysis</h1>
+            <a href="{{ url_for('index') }}" style="color: var(--primary-color);">← Analyze Another Review</a>
+        </header>
+
+        <div class="card">
+            {% if error %}
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> {{ error }}
+                </div>
+
+                {% if original_text %}
+                <div class="original-box dark">
+                    <h3>Original Text</h3>
+                    <p>{{ original_text }}</p>
+                </div>
+                {% endif %}
+
+            {% else %}
+                <div class="result-header">
+                    <div class="prediction-badge {{ prediction | lower }}">{{ prediction }}</div>
+                    <h2>Risk Level: <span class="risk-{{ risk_level.split()[0] }}">{{ risk_level }}</span></h2>
+                    <p>Confidence Score: <strong>{{ confidence }}%</strong></p>
+                </div>
+
+                {% if is_similar %}
+                <div class="alert alert-warning">
+                    <strong>⚠️ Spam Warning:</strong> This review is highly similar to previous reviews ({{ max_sim }}% match).
+                </div>
+                {% endif %}
+
+                {% if is_mismatch %}
+                <div class="alert alert-danger">
+                    <strong>🛑 Sentiment Mismatch:</strong> {{ mismatch_reason }}
+                </div>
+                {% endif %}
+
+                <div class="original-box light">
+                    <h3>Original Text</h3>
+                    <p>{{ original_text }}</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Explainable AI (XAI)</h3>
+                    <p>The following words contributed most to this prediction:</p>
+
+                    <div class="explanation-words">
+                        {% for item in explanation %}
+                            <span class="word-pill word-{{ item.type }}">
+                                {{ item.word }}
+                                <span class="importance">
+                                    ({{ "%.2f"|format(item.importance) }})
+                                </span>
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                    <p class="note">
+                        
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
